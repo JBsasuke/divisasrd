@@ -1,6 +1,15 @@
 {
  "entidades": [
   {
+   "compra": 58.8,
+   "venta": 61.6,
+   "nombre": "Banreservas",
+   "tipo": "banco",
+   "fuente": "banreservas.com",
+   "consultado": "2026-11-29T14:54:19+00:00",
+   "desde": "2026-11-29T14:54:19+00:00"
+  },
+  {
    "nombre": "Banco Popular",
    "tipo": "banco",
    "compra": 58.3,
@@ -9,7 +18,16 @@
    "desde": "2026-11-27T19:39:40+00:00"
   }
  ],
- "errores": [
-  "banreservas: HTTP Error 403: Forbidden"
- ]
+ "euros": [
+  {
+   "compra": 64.5,
+   "venta": 70.0,
+   "nombre": "Banreservas",
+   "tipo": "banco",
+   "fuente": "banreservas.com",
+   "consultado": "2026-11-29T14:54:19+00:00",
+   "desde": "2026-11-29T14:54:19+00:00"
+  }
+ ],
+ "errores": []
 }
