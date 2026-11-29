@@ -28,7 +28,7 @@ jobs:
       - name: Consultar la calculadora oficial de Banreservas
         run: python bancos.py --verificar-banreservas
   bancos:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       contents: write
     concurrency:
@@ -38,6 +38,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
