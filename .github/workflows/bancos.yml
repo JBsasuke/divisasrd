@@ -1,16 +1,39 @@
-# Divisas RD - tasas de Banreservas y Popular (Banreservas no deja que Cloudflare lea su página)
+# Tasas de Banreservas y Banco Popular para Divisas RD.
 name: Bancos
 on:
   schedule:
-    - cron: "41 */2 * * *"   # cada 2 horas
+    - cron: "41 */2 * * *"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - bancos.py
+      - .github/workflows/bancos.yml
+  push:
+    branches: [main]
+    paths:
+      - bancos.py
+      - .github/workflows/bancos.yml
 permissions:
-  contents: write
-concurrency:
-  group: instagram          # el mismo grupo que Instagram, para que no choquen al guardar
-  cancel-in-progress: false
+  contents: read
 jobs:
+  verificar:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Consultar la calculadora oficial de Banreservas
+        run: python bancos.py --verificar-banreservas
   bancos:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    concurrency:
+      group: instagram  # comparte datos con los flujos que escriben en la rama
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -19,7 +42,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Leer las tasas de los bancos
-        run: python bancos.py
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python bancos.py --forzar-banreservas
+          else
+            python bancos.py
+          fi
       - name: Guardar bancos.json
         run: |
           git config user.name "divisasrd-bot"
