@@ -1196,10 +1196,16 @@
   let ultimosServidor = null;
   let ultimosComb = null;
 
-  async function json(url) {
-    const r = await fetch(url, { cache: "no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
+  async function json(url, limite) {
+    const control = limite ? new AbortController() : null;
+    const temporizador = control && setTimeout(() => control.abort(), limite);
+    try {
+      const r = await fetch(url, { cache: "no-store", signal: control?.signal });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    } finally {
+      if (temporizador) clearTimeout(temporizador);
+    }
   }
 
   async function cargarMercado() {
@@ -1250,7 +1256,7 @@
   async function cargarServidor() {
     try {
       const [servidor, bancos] = await Promise.allSettled([
-        json(SERVIDOR + "/tasas"), json("/bancos.json")
+        json(SERVIDOR + "/tasas", 8000), json("/bancos.json", 8000)
       ]);
       const d = servidor.status === "fulfilled" ? servidor.value : {};
       const oficiales = bancos.status === "fulfilled" ? bancos.value : {};
