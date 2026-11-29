@@ -489,6 +489,7 @@
     <div class="cab"><span>Entidad</span><span>Compra</span><span>Venta</span></div>
     <div id="lista-bancos"><div class="cargando">Cargando tasas…</div></div>
     <p class="nota" id="act-bancos" style="margin-top:8px"></p>
+    <p class="nota" id="act-banreservas" hidden></p>
   </section>
 
   <!-- Western Union: el servidor intenta leer su tasa; si no puede, queda solo el botón de su calculadora -->
@@ -1065,7 +1066,7 @@
     <h3>¿Por qué la tasa de mercado es distinta a la de los bancos?</h3>
     <p>La tasa de mercado es un promedio internacional. Cada banco y remesadora fija su propia compra y venta, y la diferencia es su margen.</p>
     <h3>¿Cada cuánto se actualizan los precios?</h3>
-    <p>Las tasas de bancos, bolsa y cripto se revisan cada 30 minutos. Los combustibles de RD cambian cada semana (los fija el MICM los viernes) y los de EE. UU. también cada semana (los publica la EIA).</p>
+    <p>Las tasas de Banreservas se consultan a diario en su página oficial. La página revisa los datos de bancos, bolsa y cripto cada 30 minutos. Los combustibles de RD cambian cada semana (los fija el MICM los viernes) y los de EE. UU. también cada semana (los publica la EIA).</p>
     <p class="nota">Precios informativos. Confirma siempre la tasa con la entidad antes de hacer una operación.</p>
   </section>
 
@@ -1239,9 +1240,34 @@
   }
   ["rm-monto", "rm-ver"].forEach((id) => { const el = $(id); if (el) el.addEventListener("input", pintarRemesas); });
 
+  function aplicarTasaBanreservas(lista, tasa) {
+    const esBanreservas = (e) => e.nombre.trim().toLowerCase() === "banreservas";
+    return lista.some(esBanreservas)
+      ? lista.map((e) => esBanreservas(e) ? tasa : e)
+      : lista.concat(tasa);
+  }
+
   async function cargarServidor() {
     try {
-      const d = await json(SERVIDOR + "/tasas");
+      const [servidor, bancos] = await Promise.allSettled([
+        json(SERVIDOR + "/tasas"), json("/bancos.json")
+      ]);
+      const d = servidor.status === "fulfilled" ? servidor.value : {};
+      const oficiales = bancos.status === "fulfilled" ? bancos.value : {};
+      const verificada = (e) => e.nombre === "Banreservas" && Number.isFinite(Date.parse(e.consultado))
+        && Number.isFinite(e.compra) && Number.isFinite(e.venta) && e.compra > 0 && e.venta >= e.compra;
+      const banreservasUsd = (oficiales.entidades || []).find(verificada);
+      const banreservasEur = (oficiales.euros || []).find(verificada);
+      const consultado = banreservasUsd && banreservasEur && banreservasUsd.consultado === banreservasEur.consultado
+        ? banreservasUsd.consultado : null;
+      if (servidor.status === "rejected" && !consultado) throw servidor.reason;
+      if (consultado) {
+        d.entidades = aplicarTasaBanreservas(d.entidades || [], banreservasUsd);
+        d.euros = aplicarTasaBanreservas(d.euros || [], banreservasEur);
+      }
+      const notaBanreservas = $("act-banreservas");
+      notaBanreservas.hidden = !consultado;
+      if (consultado) notaBanreservas.textContent = "Banreservas · consulta oficial del " + horaRD(consultado);
       ultimosServidor = d;
       entidades = (d.entidades || []).filter((e) => e.compra != null || e.venta != null);
       euros = (d.euros || []).filter((e) => e.compra != null || e.venta != null);
@@ -1251,8 +1277,8 @@
       // La tasa de Western Union (si el servidor la consiguió)
       json(SERVIDOR + "/westernunion").then((w) => { wuDatos = w; armarWu(); }).catch(() => {});
       pintarMercados(d.mercados || []);
+      $("act-bancos").textContent = d.actualizado ? "Actualizado: " + horaRD(d.actualizado) : "";
       if (d.actualizado) {
-        $("act-bancos").textContent = "Actualizado: " + horaRD(d.actualizado);
         document.querySelectorAll(".act-mercados").forEach((el) => el.textContent = "Actualizado: " + horaEste(d.actualizado));
         $("actualizado").textContent = "Última actualización: " + horaRD(d.actualizado);
       }
