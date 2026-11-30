@@ -84,11 +84,8 @@ def registrar(anterior, tasa, ahora):
 
 
 def revisar_banreservas(anteriores, ahora, forzar):
-    local = ahora.astimezone(HORA_RD)
-    sello = anteriores["USD"].get("consultado")
-    if not forzar and sello and anteriores["EUR"].get("consultado") == sello:
-        if local.hour < 7 or datetime.fromisoformat(sello).astimezone(HORA_RD).date() == local.date():
-            return anteriores
+    # Se consulta en cada corrida (cada 2 horas): Banreservas puede cambiar
+    # la tasa varias veces en el mismo día. Si falla, se queda la anterior.
     tasas = banreservas()
     consultado = ahora.isoformat(timespec="seconds")
     for moneda, tasa in tasas.items():

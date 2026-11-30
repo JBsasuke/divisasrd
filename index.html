@@ -1264,9 +1264,13 @@
         && Number.isFinite(e.compra) && Number.isFinite(e.venta) && e.compra > 0 && e.venta >= e.compra;
       const banreservasUsd = (oficiales.entidades || []).find(verificada);
       const banreservasEur = (oficiales.euros || []).find(verificada);
-      const consultado = banreservasUsd && banreservasEur && banreservasUsd.consultado === banreservasEur.consultado
+      let consultado = banreservasUsd && banreservasEur && banreservasUsd.consultado === banreservasEur.consultado
         ? banreservasUsd.consultado : null;
       if (servidor.status === "rejected" && !consultado) throw servidor.reason;
+      // Si la tasa puesta a mano en el servidor es más nueva que la consulta
+      // automática, se respeta la de a mano.
+      const manualUsd = (d.entidades || []).find((e) => e.nombre === "Banreservas" && e.fuente === "manual");
+      if (consultado && manualUsd && Date.parse(manualUsd.actualizado) > Date.parse(consultado)) consultado = null;
       if (consultado) {
         d.entidades = aplicarTasaBanreservas(d.entidades || [], banreservasUsd);
         d.euros = aplicarTasaBanreservas(d.euros || [], banreservasEur);
