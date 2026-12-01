@@ -1,8 +1,9 @@
 {
-  "fecha": "2026-11-30",
-  "dolar": 60.118485,
-  "dolarAnterior": 60.037883,
+  "fecha": "2026-12-01",
+  "dolar": 60.325903,
+  "dolarAnterior": 60.118485,
   "usadas": [
+    "empresa_sube:3",
     "quincena:0",
     "empresa_sube:4",
     "dolar_igual:5",
@@ -10,7 +11,6 @@
     "dolar_sube:6",
     "empresa_baja:4",
     "empresa_baja:2",
-    "empresa_sube:3",
     "empresa_baja:1",
     "empresa_baja:3",
     "empresa_baja:0",
