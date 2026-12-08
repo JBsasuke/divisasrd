@@ -1,21 +1,21 @@
 {
  "entidades": [
   {
-   "compra": 59.2,
-   "venta": 62.0,
+   "compra": 59.25,
+   "venta": 62.05,
    "nombre": "Banreservas",
    "tipo": "banco",
    "fuente": "banreservas.com",
-   "consultado": "2026-12-08T05:27:27+00:00",
-   "desde": "2026-12-08T05:27:27+00:00"
+   "consultado": "2026-12-08T19:05:37+00:00",
+   "desde": "2026-12-08T19:05:37+00:00"
   },
   {
    "nombre": "Banco Popular",
    "tipo": "banco",
-   "compra": 58.7,
-   "venta": 62.05,
+   "compra": 58.8,
+   "venta": 62.15,
    "fuente": "popularenlinea.com",
-   "desde": "2026-12-08T05:27:27+00:00"
+   "desde": "2026-12-08T19:05:37+00:00"
   }
  ],
  "euros": [
@@ -25,7 +25,7 @@
    "nombre": "Banreservas",
    "tipo": "banco",
    "fuente": "banreservas.com",
-   "consultado": "2026-12-08T05:27:27+00:00",
+   "consultado": "2026-12-08T19:05:37+00:00",
    "desde": "2026-11-29T14:54:19+00:00"
   }
  ],
