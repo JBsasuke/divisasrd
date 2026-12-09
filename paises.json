@@ -214,10 +214,10 @@
    "regular": 23.99,
    "premium": 28.79,
    "diesel": 27.0,
-   "estaciones": 13779,
+   "estaciones": 13780,
    "fuente": "Comisión Reguladora de Energía (CRE), precio típico de todas las gasolineras del país",
    "unidad": "litro",
-   "fecha": "2026-12-08"
+   "fecha": "2026-12-09"
   }
  },
  "dolar": [
@@ -776,8 +776,9 @@
   },
   {
    "f": "2026-12-08",
-   "b": 59.05,
-   "v": 62.0
+   "b": 59.1833,
+   "v": 62.1167,
+   "m": 61.4014
   }
  ],
  "gasolina": {
@@ -856,10 +857,6 @@
    "fuelOil1": "Fuel Oil 1%S (industria)"
   },
   "us_semanal": [
-   {
-    "f": "2024-12-09",
-    "Promedio nacional": 3.008
-   },
    {
     "f": "2024-12-16",
     "Promedio nacional": 3.016
@@ -1271,6 +1268,10 @@
    {
     "f": "2026-11-30",
     "Promedio nacional": 3.505
+   },
+   {
+    "f": "2026-12-07",
+    "Promedio nacional": 3.464
    }
   ],
   "estados": {
@@ -1637,5 +1638,5 @@
  },
  "fuente_dolar": "Tasa internacional: currency-api (fawazahmed0). Bancos: promedio de las tasas de los bancos de RD en Divisas RD.",
  "fuente_economia": "Banco Mundial (último año con datos de cada país)",
- "actualizado": "2026-12-08T04:30:14+00:00"
+ "actualizado": "2026-12-09T01:20:58+00:00"
 }
