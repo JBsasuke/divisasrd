@@ -1,8 +1,9 @@
 {
-  "fecha": "2026-12-10",
-  "dolar": 61.530281,
-  "dolarAnterior": 61.449905,
+  "fecha": "2026-12-11",
+  "dolar": 62.024723,
+  "dolarAnterior": 61.530281,
   "usadas": [
+    "mejor_compra:5",
     "mejor_compra:2",
     "dolar_sube:11",
     "mejor_compra:6",
@@ -41,8 +42,7 @@
     "dolar_igual:0",
     "dolar_baja:1",
     "petroleo_sube:1",
-    "dolar_baja:4",
-    "petroleo_sube:2"
+    "dolar_baja:4"
   ],
   "gasolina": {
     "semana": "05 al 11 de diciembre del 2026",
