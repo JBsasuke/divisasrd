@@ -1,8 +1,9 @@
 {
-  "fecha": "2026-12-16",
-  "dolar": 61.99736,
-  "dolarAnterior": 62.071123,
+  "fecha": "2026-12-17",
+  "dolar": 61.782498,
+  "dolarAnterior": 61.99736,
   "usadas": [
+    "empresa_sube:4",
     "dolar_igual:4",
     "quincena:2",
     "empresa_sube:0",
@@ -22,7 +23,6 @@
     "dolar_sube:2",
     "empresa_sube:3",
     "quincena:0",
-    "empresa_sube:4",
     "dolar_igual:5",
     "gasolina_igual:4",
     "dolar_sube:6",
