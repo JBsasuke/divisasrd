@@ -48,7 +48,20 @@ try {
 const parametros = esHistoria
   ? { image_url: urlImagen, media_type: "STORIES" }
   : { image_url: urlImagen, caption: (await readFile(archivoTexto, "utf8")).trim() };
-const { id: contenedor } = await api("POST", `/${IG_USER_ID}/media`, parametros);
+// Si Instagram falla por su lado (HTTP 500 «unknown error») o todavía no puede bajar la imagen («Only photo or video
+// can be accepted», 9004/2207052), se espera y se vuelve a intentar (hasta 5 veces, unos 4 minutos) antes de marcar fallo.
+let contenedor;
+for (let intento = 1; ; intento++) {
+  try {
+    ({ id: contenedor } = await api("POST", `/${IG_USER_ID}/media`, parametros));
+    break;
+  } catch (e) {
+    const pasajero = /HTTP 5\d\d|código (1|2)\b|2207052|9004|unknown error|try again|temporar/i.test(e.message);
+    if (!pasajero || intento >= 5) throw e;
+    console.log(`Instagram falló al crear la publicación (intento ${intento}): ${e.message}. Se espera 60 segundos…`);
+    await esperar(60000);
+  }
+}
 console.log("Contenedor creado");
 
 // 2) Esperar a que Instagram termine de procesar la imagen (máximo ~3 minutos)
