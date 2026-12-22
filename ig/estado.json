@@ -3,6 +3,7 @@
   "dolar": 61.491155,
   "dolarAnterior": 61.462936,
   "usadas": [
+    "empresa_baja:0",
     "empresa_sube:1",
     "empresa_sube:2",
     "dolar_baja:5",
@@ -21,7 +22,6 @@
     "mejor_compra:2",
     "dolar_sube:11",
     "mejor_compra:6",
-    "empresa_baja:0",
     "empresa_baja:4",
     "btc_baja:2",
     "gasolina_igual:3",
