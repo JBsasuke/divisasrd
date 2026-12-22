@@ -3,6 +3,7 @@
   "dolar": 61.491155,
   "dolarAnterior": 61.462936,
   "usadas": [
+    "empresa_sube:1",
     "empresa_sube:2",
     "dolar_baja:5",
     "dolar_igual:6",
@@ -41,8 +42,7 @@
     "dolar_baja:2",
     "quincena:1",
     "dolar_baja:9",
-    "gasolina_igual:1",
-    "dolar_sube:7"
+    "gasolina_igual:1"
   ],
   "gasolina": {
     "semana": "19 al 25 de diciembre del 2026",
