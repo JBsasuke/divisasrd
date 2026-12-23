@@ -1,1 +1,5 @@
 kc-clima-2026-12-23
+kc-ejemplo-edesur-2026-12-23
+kc-ejemplo-edenorte-2026-12-23
+kc-ejemplo-edeeste-2026-12-23
+kc-ejemplo-cepm-2026-12-23
