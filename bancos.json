@@ -6,7 +6,7 @@
    "nombre": "Banreservas",
    "tipo": "banco",
    "fuente": "banreservas.com",
-   "consultado": "2026-12-27T00:05:11+00:00",
+   "consultado": "2026-12-27T06:35:55+00:00",
    "desde": "2026-12-22T21:41:30+00:00"
   },
   {
@@ -25,9 +25,11 @@
    "nombre": "Banreservas",
    "tipo": "banco",
    "fuente": "banreservas.com",
-   "consultado": "2026-12-27T00:05:11+00:00",
+   "consultado": "2026-12-27T06:35:55+00:00",
    "desde": "2026-12-17T19:20:12+00:00"
   }
  ],
- "errores": []
+ "errores": [
+  "popular: Expecting value: line 1 column 1 (char 0)"
+ ]
 }
