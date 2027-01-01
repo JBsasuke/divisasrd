@@ -3,6 +3,7 @@
   "dolar": 61.285798,
   "dolarAnterior": 61.113504,
   "usadas": [
+    "gasolina_igual:1",
     "viernes:2",
     "dolar_sube:1",
     "quincena:1",
@@ -41,11 +42,10 @@
     "quincena:0",
     "dolar_igual:5",
     "gasolina_igual:4",
-    "dolar_sube:6",
-    "empresa_baja:2"
+    "dolar_sube:6"
   ],
   "gasolina": {
-    "semana": "19 al 25 de diciembre del 2026",
+    "semana": "02 al 08 de enero del 2027",
     "precios": {
       "premium": 362.1,
       "regular": 317.5,
