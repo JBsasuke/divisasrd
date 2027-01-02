@@ -1,8 +1,9 @@
 {
-  "fecha": "2027-01-01",
-  "dolar": 61.285798,
-  "dolarAnterior": 61.113504,
+  "fecha": "2027-01-02",
+  "dolar": 61.307976,
+  "dolarAnterior": 61.285798,
   "usadas": [
+    "finde:0",
     "gasolina_igual:1",
     "viernes:2",
     "dolar_sube:1",
@@ -41,8 +42,7 @@
     "empresa_sube:3",
     "quincena:0",
     "dolar_igual:5",
-    "gasolina_igual:4",
-    "dolar_sube:6"
+    "gasolina_igual:4"
   ],
   "gasolina": {
     "semana": "02 al 08 de enero del 2027",
